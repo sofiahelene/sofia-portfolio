@@ -40,16 +40,14 @@ export const pages = {
   projets: () => {
     const rows = [
       { num: '01.', cat: t('Édition','Editorial'),                   title: 'Brume',                        page: 'proj_brume',         sid: 'proj-s-01' },
-      { num: '02.', cat: t('Identité Visuelle','Visual Identity'),  title: 'Do It Again',                  page: 'proj_do_it_again',   sid: 'proj-s-02' },
-      { num: '03.', cat: t('Identité Visuelle','Visual Identity'),   title: 'OTTO',                         page: 'proj_otto',          sid: 'proj-s-13' },
+      { num: '02.', cat: t('Identité Visuelle','Visual Identity'),   title: 'OTTO',                         page: 'proj_otto',          sid: 'proj-s-13' },
+      { num: '03.', cat: t('Identité Visuelle','Visual Identity'),   title: 'Toki Doll',                    page: 'proj_toki_doll',     sid: 'proj-s-15' },
       { num: '04.', cat: t('Identité Visuelle','Visual Identity'),  title: 'Studio soie',                  page: 'proj_studio_soie',   sid: 'proj-s-14' },
-      { num: '05.', cat: t('Identité Visuelle','Visual Identity'),  title: 'Seabreeze',                    page: 'proj_seabreeze',     sid: 'proj-s-11' },
-      { num: '06.', cat: t('Identité Visuelle II','Visual Identity II'), title: 'Les Petits Frères des Pauvres', page: 'proj_petits_freres', sid: 'proj-s-03' },
-      { num: '07.', cat: 'Motion',                                  title: 'Star Guitar',                  page: 'proj_star_guitar',   sid: 'proj-s-06' },
-      { num: '08.', cat: 'Post Production',                         title: 'Pray for your Neighbours',     page: 'proj_pray',          sid: 'proj-s-10' },
-      { num: '09.', cat: t('Photographie','Photography'),           title: 'The Caymans',                  page: 'proj_caymans',       sid: 'proj-s-04' },
-      { num: '10.', cat: t('Photographie','Photography'),           title: 'La Manif',                     page: 'proj_lamanif',       sid: 'proj-s-12' },
-      { num: '11.', cat: t('Photographie','Photography'),           title: 'Un Monde en Partage',          page: 'proj_photographie',  sid: 'proj-s-08' },
+      { num: '05.', cat: t('Identité Visuelle II','Visual Identity II'), title: 'Les Petits Frères des Pauvres', page: 'proj_petits_freres', sid: 'proj-s-03' },
+      { num: '06.', cat: 'Motion',                                  title: 'Star Guitar',                  page: 'proj_star_guitar',   sid: 'proj-s-06' },
+      { num: '07.', cat: 'Post Production',                         title: 'Pray for your Neighbours',     page: 'proj_pray',          sid: 'proj-s-10' },
+      { num: '08.', cat: t('Photographie','Photography'),           title: 'The Caymans',                  page: 'proj_caymans',       sid: 'proj-s-04' },
+      { num: '09.', cat: t('Photographie','Photography'),           title: 'Un Monde en Partage',          page: 'proj_photographie',  sid: 'proj-s-08' },
     ];
     return `
     <div class="page proj-toc-page">
@@ -60,10 +58,9 @@ export const pages = {
           <h3 class="proj-cat-heading">Graphisme</h3>
           <ul class="proj-cat-list">
             <li><a class="proj-cat-link" data-scroll-to="#proj-s-01" data-project-page="proj_brume" href="#">Brume</a></li>
-            <li><a class="proj-cat-link" data-scroll-to="#proj-s-02" data-project-page="proj_do_it_again" href="#">Do It Again</a></li>
             <li><a class="proj-cat-link" data-scroll-to="#proj-s-13" data-project-page="proj_otto" href="#">OTTO</a></li>
+            <li><a class="proj-cat-link" data-scroll-to="#proj-s-15" data-project-page="proj_toki_doll" href="#">Toki Doll</a></li>
             <li><a class="proj-cat-link" data-scroll-to="#proj-s-14" data-project-page="proj_studio_soie" href="#">Studio soie</a></li>
-            <li><a class="proj-cat-link" data-scroll-to="#proj-s-11" data-project-page="proj_seabreeze" href="#">Seabreeze</a></li>
             <li><a class="proj-cat-link" data-scroll-to="#proj-s-03" data-project-page="proj_petits_freres" href="#">Les Petits Frères</a></li>
           </ul>
         </div>
@@ -71,7 +68,6 @@ export const pages = {
         <div class="proj-cat-group">
           <h3 class="proj-cat-heading">Motion</h3>
           <ul class="proj-cat-list">
-            <li><a class="proj-cat-link" data-scroll-to="#proj-s-02" data-project-page="proj_do_it_again" href="#">Do It Again</a></li>
             <li><a class="proj-cat-link" data-scroll-to="#proj-s-03" data-project-page="proj_petits_freres" href="#">Les Petits Frères</a></li>
             <li><a class="proj-cat-link" data-scroll-to="#proj-s-06" data-project-page="proj_star_guitar" href="#">Star Guitar</a></li>
             <li><a class="proj-cat-link" data-scroll-to="#proj-s-10" data-project-page="proj_pray" href="#">Pray for your Neighbours</a></li>
@@ -82,7 +78,6 @@ export const pages = {
           <h3 class="proj-cat-heading">${t('Photographie', 'Photography')}</h3>
           <ul class="proj-cat-list">
             <li><a class="proj-cat-link" data-scroll-to="#proj-s-04" data-project-page="proj_caymans" href="#">The Caymans</a></li>
-            <li><a class="proj-cat-link" data-scroll-to="#proj-s-12" data-project-page="proj_lamanif" href="#">La Manif</a></li>
             <li><a class="proj-cat-link" data-scroll-to="#proj-s-08" data-project-page="proj_photographie" href="#">Un Monde en Partage</a></li>
           </ul>
         </div>
@@ -129,18 +124,6 @@ export const pages = {
           </div>
         </section>
 
-        <section class="proj-inline-section" id="proj-s-02">
-          <div class="proj-inline-header">
-            <h3 class="proj-inline-title">Do It Again</h3>
-            <a class="proj-inline-link" data-page="proj_do_it_again" href="#proj_do_it_again">${t('Voir le projet →','View project →')}</a>
-          </div>
-          <div class="proj-story-strip">
-            <div class="sc-viewport"><div class="sc-container" style="gap:0">
-              ${['1.jpg','2.jpg','3.jpg','4.jpg'].map(f=>`<div class="sc-item"><img src="/DO%20IT%20AGAIN/SLIDES/${encodeURIComponent(f)}" alt="${f}" loading="lazy" style="object-fit:contain;background:#fff;"></div>`).join('')}
-            </div></div>
-          </div>
-        </section>
-
         <section class="proj-inline-section" id="proj-s-13">
           <div class="proj-inline-header">
             <h3 class="proj-inline-title">OTTO</h3>
@@ -153,6 +136,18 @@ export const pages = {
           </div>
         </section>
 
+        <section class="proj-inline-section" id="proj-s-15">
+          <div class="proj-inline-header">
+            <h3 class="proj-inline-title">Toki Doll</h3>
+            <a class="proj-inline-link" data-page="proj_toki_doll" href="#proj_toki_doll">${t('Voir le projet →','View project →')}</a>
+          </div>
+          <div class="proj-story-strip">
+            <div class="sc-viewport"><div class="sc-container" style="gap:0">
+              ${['1.webp','2.webp','3.webp','4.webp','5.webp'].map(f=>`<div class="sc-item sc-item--fullh"><img src="${encodeURI('/Toki Doll/' + f)}" alt="${f}" loading="lazy"></div>`).join('')}
+            </div></div>
+          </div>
+        </section>
+
         <section class="proj-inline-section" id="proj-s-14">
           <div class="proj-inline-header">
             <h3 class="proj-inline-title">Studio soie</h3>
@@ -161,18 +156,6 @@ export const pages = {
           <div class="proj-story-strip">
             <div class="sc-viewport"><div class="sc-container" style="gap:0">
               ${['1.jpg','2.jpg','3.jpg','4.png','5.jpg','6.jpg','7.jpg'].map(f=>`<div class="sc-item"><img src="${encodeURI('/Studio soie/' + f)}?v=2" alt="${f}" loading="lazy"></div>`).join('')}
-            </div></div>
-          </div>
-        </section>
-
-        <section class="proj-inline-section" id="proj-s-11">
-          <div class="proj-inline-header">
-            <h3 class="proj-inline-title">Seabreeze</h3>
-            <a class="proj-inline-link" data-page="proj_seabreeze" href="#proj_seabreeze">${t('Voir le projet →','View project →')}</a>
-          </div>
-          <div class="proj-story-strip">
-            <div class="sc-viewport"><div class="sc-container" style="gap:0">
-              ${['1.webp','2.webp','3.webp','4.webp','5.webp'].map(f=>`<div class="sc-item"><img src="/Seabreeze/${f}" alt="${f}" loading="lazy"></div>`).join('')}
             </div></div>
           </div>
         </section>
@@ -226,18 +209,6 @@ export const pages = {
           </div>
         </section>
 
-        <section class="proj-inline-section" id="proj-s-12">
-          <div class="proj-inline-header">
-            <h3 class="proj-inline-title">La Manif</h3>
-            <a class="proj-inline-link" data-page="proj_lamanif" href="#proj_lamanif">${t('Voir le projet →','View project →')}</a>
-          </div>
-          <div class="proj-story-strip">
-            <div class="sc-viewport"><div class="sc-container">
-              ${['1.webp','2.webp','3.webp'].map(f=>`<div class="sc-item"><img src="/LA%20MANIF/${f}" alt="${f}" loading="lazy"></div>`).join('')}
-            </div></div>
-          </div>
-        </section>
-
         <section class="proj-inline-section" id="proj-s-08">
           <div class="proj-inline-header">
             <h3 class="proj-inline-title">Un Monde en Partage</h3>
@@ -260,7 +231,7 @@ export const pages = {
     <div class="page page-inner proj-detail">
       <div class="proj-nav-actions">
         <a class="proj-back" href="#projets" data-page="projets">← ${t('Projets', 'Projects')}</a>
-        <a class="proj-next" href="#proj_studio_soie" data-page="proj_studio_soie">${t('Prochain projet →', 'Next project →')}</a>
+        <a class="proj-next" href="#proj_toki_doll" data-page="proj_toki_doll">${t('Prochain projet →', 'Next project →')}</a>
       </div>
       <div class="proj-detail-info">
         <h2 class="proj-name">OTTO</h2>
@@ -274,6 +245,34 @@ export const pages = {
             ${['1.webp','2.webp','3.webp','4.webp','5.webp'].map(f=>`<div class="sc-item sc-item--fullh"><img src="/OTTO/${f}" alt="${f}" loading="lazy"></div>`).join('')}
           </div>
         </div>
+      </div>
+    </div>`,
+
+  proj_toki_doll: () => `
+    <div class="page page-inner proj-detail">
+      <div class="proj-nav-actions">
+        <a class="proj-back" href="#projets" data-page="projets">← ${t('Projets', 'Projects')}</a>
+        <a class="proj-next" href="#proj_studio_soie" data-page="proj_studio_soie">${t('Prochain projet →', 'Next project →')}</a>
+      </div>
+      <div class="proj-detail-info">
+        <h2 class="proj-name">Toki Doll</h2>
+      </div>
+      <div class="pf-controls">
+        <div class="pf-toggle" id="pf-toggle">
+          <button class="pf-toggle-btn active" data-view="identite">${t('Identité visuelle', 'Visual identity')}</button>
+          <button class="pf-toggle-btn" data-view="uxui">UX/UI</button>
+        </div>
+      </div>
+      <div class="proj-story-strip proj-story-strip--fullh" id="sc-identite">
+        <div class="sc-viewport">
+          <div class="sc-container" style="gap:0">
+            ${['1.webp','2.webp','3.webp','4.webp','5.webp'].map(f=>`<div class="sc-item sc-item--fullh"><img src="${encodeURI('/Toki Doll/' + f)}" alt="${f}" loading="lazy"></div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div id="sc-uxui" style="display:none;" class="sc-uxui-panel">
+        <span class="brume-note">${t('Veuillez patienter quelques instants le temps que le contenu se charge', 'Please wait a few moments while the content loads')}</span>
+        <iframe style="border:1px solid rgba(0,0,0,0.1);width:100%;height:80vh;" data-src="https://embed.figma.com/proto/th8PckNdVhn5KFMe5sPvJ3/TOKI-DOLL?node-id=390-322&viewport=-5%2C58%2C0.67&scaling=scale-down&content-scaling=fixed&starting-point-node-id=121%3A1343&page-id=111%3A650&embed-host=share" allowfullscreen></iframe>
       </div>
     </div>`,
 
@@ -377,72 +376,11 @@ export const pages = {
       </div>
     </div>`,
 
-  proj_do_it_again: () => `
-    <div class="page page-inner proj-detail">
-      <div class="proj-nav-actions">
-        <a class="proj-back" href="#projets" data-page="projets">← ${t('Projets', 'Projects')}</a>
-        <a class="proj-next" href="#proj_otto" data-page="proj_otto">${t('Prochain projet →', 'Next project →')}</a>
-      </div>
-      <div class="pf-controls">
-        <div class="pf-toggle" id="pf-toggle">
-          <button class="pf-toggle-btn active" data-view="identite">${t('Visuels', 'Visuals')}</button>
-          <button class="pf-toggle-btn" data-view="edition">${t('Édition', 'Editorial')}</button>
-          <button class="pf-toggle-btn" data-view="motion">Motion</button>
-          <button class="pf-toggle-btn" data-view="uxui">UX/UI</button>
-        </div>
-        <button class="readme-btn" data-readme="do-it-again">${t('Lisez-moi', 'Read me')}</button>
-        <span class="brume-note" id="dia-edition-note" style="display:none">${t('Do It Again Collectors Edition est imprimée sur papier brillant 180g et 300g', 'Do It Again Collectors Edition is printed on 180g and 300g gloss paper')}</span>
-        <div class="book-controls" id="book-controls" style="display:none;">
-          <button class="book-ctrl-btn" id="book-prev">← ${t('Préc.', 'Prev.')}</button>
-          <span class="book-page-label" id="book-page-label"></span>
-          <button class="book-ctrl-btn" id="book-next">${t('Suiv.', 'Next')} →</button>
-        </div>
-      </div>
-      <div class="proj-story-strip" id="sc-identite">
-        <div class="sc-viewport">
-          <div class="sc-container" style="gap:0">
-            ${['1.jpg','2.jpg','3.jpg','4.jpg']
-              .map(f => `<div class="sc-item"><img src="/DO%20IT%20AGAIN/SLIDES/${encodeURIComponent(f)}" alt="${f}" loading="lazy" style="object-fit:contain;background:#fff;"></div>`).join('')}
-          </div>
-        </div>
-      </div>
-      <div class="proj-story-strip" id="sc-edition" style="display:none;">
-        <div class="sc-viewport">
-          <div class="sc-container">
-            ${[
-              'Cover.webp',
-              'doublepage1.webp','doublespread2.webp',
-              'double page 3.webp','double page4.webp','double page5.webp',
-              'double page6.webp','double page7.webp','double page8.webp',
-              'double page9.webp','double page10.webp','double page11.webp',
-              'double page12.webp','double page13.webp','double page14.webp',
-              'double page15.webp','double page16.webp','double page17.webp',
-              'double page18.webp','double page19.webp','double page20.webp',
-              'double page21.webp','back cover.webp'
-            ].map(f => `<div class="sc-item"><img src="/images/mockup-do-it-again-edition/${encodeURIComponent(f)}" alt="${f}" loading="lazy"></div>`).join('')}
-          </div>
-        </div>
-      </div>
-      <div class="pf-motion-panel" id="sc-motion" style="display:none;margin-top:1cm">
-        <div class="motion-player">
-          <video loop playsinline preload="none" src="/videos/FINALVIDEO.mp4" class="pf-motion-video"></video>
-          <div class="motion-controls">
-            <button class="motion-playpause" aria-label="Play/Pause">&#9654;</button>
-            <button class="readme-btn motion-fullscreen-btn" aria-label="Full screen">${t('Plein écran', 'Full screen')}</button>
-          </div>
-        </div>
-      </div>
-      <div id="sc-uxui" style="display:none;" class="sc-uxui-panel">
-        <span class="brume-note">Veuillez patienter quelques instants le temps que le contenu se charge</span>
-        <iframe style="border:1px solid rgba(0,0,0,0.1);width:100%;height:80vh;" data-src="https://embed.figma.com/proto/Kr5ime3omFXrMqLmSK9myq/PCG?page-id=265%3A1455&node-id=6-370&viewport=-1193%2C334%2C0.15&scaling=scale-down&content-scaling=fixed&starting-point-node-id=6%3A370&embed-host=share" allowfullscreen></iframe>
-      </div>
-    </div>`,
-
   proj_studio_soie: () => `
     <div class="page page-inner proj-detail">
       <div class="proj-nav-actions">
         <a class="proj-back" href="#projets" data-page="projets">← ${t('Projets', 'Projects')}</a>
-        <a class="proj-next" href="#proj_seabreeze" data-page="proj_seabreeze">${t('Prochain projet →', 'Next project →')}</a>
+        <a class="proj-next" href="#proj_petits_freres" data-page="proj_petits_freres">${t('Prochain projet →', 'Next project →')}</a>
       </div>
       <div class="proj-detail-info">
         <h2 class="proj-name">Studio soie</h2>
@@ -545,29 +483,11 @@ export const pages = {
       </div>
     </div>`,
 
-  proj_seabreeze: () => `
-    <div class="page page-inner proj-detail">
-      <div class="proj-nav-actions">
-        <a class="proj-back" href="#projets" data-page="projets">← ${t('Projets', 'Projects')}</a>
-        <a class="proj-next" href="#proj_petits_freres" data-page="proj_petits_freres">${t('Prochain projet →', 'Next project →')}</a>
-      </div>
-      <div class="proj-detail-info">
-        <h2 class="proj-name">Seabreeze</h2>
-      </div>
-      <div class="proj-story-strip">
-        <div class="sc-viewport">
-          <div class="sc-container" style="gap:0">
-            ${['1.webp','2.webp','3.webp','4.webp','5.webp'].map(f=>`<div class="sc-item sc-item--fullh"><img src="/Seabreeze/${f}" alt="${f}" loading="lazy"></div>`).join('')}
-          </div>
-        </div>
-      </div>
-    </div>`,
-
   proj_caymans: () => `
     <div class="page page-inner proj-detail">
       <div class="proj-nav-actions">
         <a class="proj-back" href="#projets" data-page="projets">← ${t('Projets', 'Projects')}</a>
-        <a class="proj-next" href="#proj_lamanif" data-page="proj_lamanif">${t('Prochain projet →', 'Next project →')}</a>
+        <a class="proj-next" href="#proj_photographie" data-page="proj_photographie">${t('Prochain projet →', 'Next project →')}</a>
       </div>
       <div class="proj-detail-info">
         <h2 class="proj-name">The Caymans</h2>
@@ -651,25 +571,6 @@ export const pages = {
               'double page18.webp','double page19.webp','double page20.webp',
               'double page21.webp','back cover.webp'
             ].map(f => `<div class="sc-item"><img src="/images/mockup-do-it-again-edition/${encodeURIComponent(f)}" alt="${f}" loading="lazy"></div>`).join('')}
-          </div>
-        </div>
-      </div>
-    </div>`,
-
-  proj_lamanif: () => `
-    <div class="page page-inner proj-detail">
-      <div class="proj-nav-actions">
-        <a class="proj-back" href="#projets" data-page="projets">← ${t('Projets', 'Projects')}</a>
-        <a class="proj-next" href="#proj_photographie" data-page="proj_photographie">${t('Prochain projet →', 'Next project →')}</a>
-      </div>
-      <div class="proj-detail-info">
-        <h2 class="proj-name">La Manif</h2>
-      </div>
-      <div class="proj-story-strip">
-        <div class="sc-viewport">
-          <div class="sc-container" style="gap:0">
-            ${['1.webp','2.webp','3.webp','4.webp','5.webp','6.webp','7.webp','8.webp','9.webp','10.webp','11.webp','12.webp','13.webp','14.webp','15.webp']
-              .map(f => `<div class="sc-item"><img src="/LA%20MANIF/${f}" alt="${f}" loading="lazy"></div>`).join('')}
           </div>
         </div>
       </div>
