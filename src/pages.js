@@ -162,7 +162,7 @@ export const pages = {
 
         <section class="proj-inline-section" id="proj-s-03">
           <div class="proj-inline-header">
-            <h3 class="proj-inline-title">Les Petits Fr<span class="mk-a"><span class="mk-b">e</span><span class="mk-acnt mk-grave">´</span></span>res des Pauvres</h3>
+            <h3 class="proj-inline-title">Les Petits Frères des Pauvres</h3>
             <a class="proj-inline-link" data-page="proj_petits_freres" href="#proj_petits_freres">${t('Voir le projet →','View project →')}</a>
           </div>
           <div class="proj-story-strip">
