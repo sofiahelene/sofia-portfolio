@@ -1,4 +1,5 @@
 import '@fontsource-variable/inter';
+import contentData from './content.json';
 import gsap from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -227,106 +228,12 @@ function navigateTo(pageId) {
 }
 
 // ── Read Me ───────────────────────────────────────────────────────────────────
-const readmeContent = {
-  'petits-freres': {
-    title: () => window.t('Les Petits Frères des Pauvres', 'Les Petits Frères des Pauvres'),
-    body: () => window.t(
-      `Nous devions également intégrer et respecter des éléments et des règles de la charte graphique, afin de garantir une cohérence avec l'identité existante de l'association. Nous avons basé notre campagne de communication à travers la création de deux personnages principaux : Annie et Léo, représentants une accompagnée et un accompagnant de l'association Petits Frères des Pauvres.\n\nIls seront mis en avant dans chacun de nos canaux de communication, afin de créer de l'attachement et de permettre aux lecteurs de s'identifier, de se sentir concernés. L'objectif de l'événement n'était pas seulement de rassembler les gens autour de la danse, mais aussi de sensibiliser à l'association et de recruter de nouveaux bénévoles. Nous avons donc créé des flyers pensés pour attirer un public jeune et engagé.\n\nEnfin, nous avons créé une série de goodies pour l'événement, mettant en avant Annie et Leo sur chaque support, ainsi que le logo original et les éléments de la charte graphique.`,
-      `We also had to integrate and respect elements and rules from the brand guidelines, in order to ensure consistency with the association's existing identity. We built our communication campaign around two main characters: Annie and Léo, representing a person supported by and a volunteer of Petits Frères des Pauvres.\n\nThey feature across every communication channel to create emotional attachment and allow readers to identify with and feel concerned by the cause. The goal of the event was not only to bring people together around dance, but also to raise awareness of the association and recruit new volunteers. We therefore designed flyers aimed at attracting a young, engaged audience.\n\nFinally, we created a series of goodies for the event, featuring Annie and Léo on every item alongside the original logo and brand guideline elements.`
-    ),
-  },
-  'studio-soie': {
-    title: () => 'Studio soie',
-    body: () => window.t(
-      `Soie est un studio de yoga où aucun détail n'est laissé au hasard. L'identité est douce, à l'image de la pratique du yoga elle-même, et les couleurs chaudes et terreuses créent une atmosphère accueillante qui invite les clients à ralentir et à se poser.`,
-      `Soie is a yoga studio where no detail is left to chance. The identity is soft, much like the practice of yoga itself, and the warm, earthy tones create a welcoming atmosphere that invites clients to slow down and settle in.`
-    ),
-  },
-  'otto': {
-    title: () => 'OTTO',
-    body: () => window.t(
-      `Le projet « Otto » est une identité visuelle et un branding pour un coffee shop indépendant, comprenant la conception du lieu ainsi que de ses propres produits, comme ses grains de café. J'ai choisi un branding audacieux et une icône de grain de café familière afin de rendre la marque immédiatement reconnaissable, tout en lui donnant une personnalité distinctive qui se démarque en rayon et sur les réseaux sociaux.`,
-      `The "Otto" project is a visual identity and branding for an independent coffee shop, including the design of the space as well as its own products, such as its coffee beans. I chose bold branding and a familiar coffee bean icon to make the brand instantly recognisable, while giving it a distinctive personality that stands out on shelves and on social media.`
-    ),
-  },
-  'seabreeze': {
-    title: () => 'Seabreeze',
-    body: () => window.t(
-      `Sea Breeze est un hôtel tendance basé en Australie. J'ai choisi des couleurs amusantes et audacieuses pour capturer l'énergie de la vie côtière et rendre la marque accueillante et mémorable, car elle vise à se démarquer et à se faire remarquer plutôt qu'à se fondre dans les autres marques hôtelières.`,
-      `Sea Breeze is a trendy hotel based in Australia. I chose fun, bold colours to capture the energy of coastal living and make the brand welcoming and memorable, as it aims to stand out and be noticed rather than blend in with other hotel brands.`
-    ),
-  },
-  'brume': {
-    title: () => 'Brume',
-    body: () => window.t(
-      `Ce livre fait partie d'une collection de trois éditions. La collection est née de l'envie de confronter l'écriture poétique aux regards de graphistes contemporains, et ce livret explore les poèmes à travers des illustrations. J'ai choisi de centrer mon édition de Brume sur la bande dessinée car j'ai voulu concevoir une bande dessinée qui puisse être regardée avec ou sans texte.\n\nLes personnages ont d'abord été dessinés à la main pour développer leur identité et explorer les liens possibles avec le poème. Les bandes dessinées étaient originalement en couleur, mais le résultat final était trop lourd pour un livre pensé comme léger et délicat. J'ai donc converti les dessins en bitmap afin d'obtenir un rendu plus léger et épuré, tout en renforçant l'esthétique de la bande dessinée et du pop art.\n\nEnfin, chaque édition de Brume est accompagnée d'une courte vidéo de feuilletage, offrant un effet visuel supplémentaire et privilégiant la lecture des images plutôt que celle du texte.\n\nBien que toujours délicat, Brume s'apparente davantage à une œuvre d'art qu'à un livre destiné à la lecture régulièrement.\n\nLa reliure, tout aussi fragile, fait pleinement partie de la composition au même titre que les dessins, et l'objet doit donc être manipulé avec soin et respect.`,
-      `This book is part of a collection of three editions. The collection was born from a desire to confront poetic writing with the perspectives of contemporary graphic designers, and this booklet explores the poems through illustration. I chose to centre my edition of Brume on comic art, wanting to design a comic that could be read with or without text.\n\nThe characters were first hand-drawn to develop their identity and explore possible connections with the poem. The comics were originally in colour, but the final result felt too heavy for a book meant to be light and delicate. I therefore converted the drawings to bitmap to achieve a lighter, more refined look while reinforcing the comic-book and pop-art aesthetic.\n\nFinally, each edition of Brume comes with a short flip-through video, adding an extra visual effect and prioritising the reading of images over text.\n\nThough always delicate, Brume feels closer to a work of art than a book meant for regular reading.\n\nThe binding, just as fragile, is fully part of the composition alongside the drawings, and the object should therefore be handled with care and respect.`
-    ),
-  },
-  'star-guitar': {
-    title: () => 'Star Guitar',
-    body: () => window.t(
-      `Inspirée par le clip Star Guitar des Chemical Brothers, mon idée était que le train traverse le jour et la nuit, ainsi que différents climats. En suivant son trajet, le train raconte une histoire de son environnement.\n\nJ'ai choisi un thème bleu et turquoise pour le train afin d'ajouter une touche de couleur, en accord avec les rythmes fun et dynamiques de la musique, tout en complétant l'environnement naturel en arrière-plan.\n\nChaque déclinaison existe en deux versions : une avec des fenêtres turquoise pour représenter les lumières éteintes pendant la journée, et une avec des lumières jaunes pour représenter les lumières allumées dans les wagons la nuit.`,
-      `Inspired by the Chemical Brothers' clip Star Guitar, my idea was to have the train travel through day and night, as well as different climates. As it follows its route, the train tells the story of its surrounding environment.\n\nI chose a blue and turquoise theme for the train to add a touch of colour, in keeping with the fun, dynamic rhythms of the music, while complementing the natural environment in the background.\n\nEach variation exists in two versions: one with turquoise windows representing lights off during the day, and one with yellow lights representing lit-up carriages at night.`
-    ),
-  },
-  'pray': {
-    title: () => 'Pray for your Neighbours',
-    body: () => window.t(
-      `Un court extrait de la vidéo complète en attente de sortie. Le groupe voulait un style « MTV », avec des effets visuels et des jump cuts pour suivre le rythme de la musique.\n\nCes 3 extraits vidéo sont des passages que j'ai réalisés et montés pour le clip « Pray for Your Neighbours » du groupe The Caymans. Ils ont été réalisés en filmant l'arrière-plan avec une vitesse d'obturation lente, puis en filmant le sujet normalement, en séparant les deux à l'aide du rotoscopie sur After Effects, avant d'appliquer un étalonnage colorimétrique.`,
-      `A short extract from the full video awaiting release. The band wanted an 'MTV' style, with visual effects and jump cuts to match the beat of the music.\n\nThese 3 clips are extracts I edited from the 'Pray for Your Neighbours' music video by The Caymans. They were created by filming the background at a slow shutter speed, then filming the subject normally, separating the two using rotoscoping in After Effects, and finishing with a colour grade.`
-    ),
-  },
-  'katerina': {
-    title: () => 'Katerina',
-    body: () => window.t(
-      `Katerina est une musicienne émergente basée en Angleterre. Ma dernière séance photo avec elle sera utilisée pour promouvoir son prochain single.`,
-      `Katerina is an emerging musician based in England. My latest shoot with her will be used to promote her upcoming single.`
-    ),
-  },
-  'caymans': {
-    title: () => 'The Caymans',
-    body: () => window.t(
-      `The Caymans est un groupe de rock indépendant émergent basé en Angleterre. Leurs influences visuelles et musicales s'inspirent d'Oasis, Blur et des Stone Roses. Ma dernière séance photo avec eux sera utilisée pour promouvoir leur prochain single, puis leur album. Nous sommes également en train de tourner et monter un clip ensemble, qui sera publié prochainement.`,
-      `The Caymans are a rising indie band based in England. Their visual and musical influences derive from Oasis, Blur and the Stone Roses. My latest shoot with them will be used to promote their upcoming single and later, their album. We are also in the process of shooting and editing a music video together, which will be published soon.`
-    ),
-  },
-  'do-it-again-edition': {
-    title: () => window.t('Do It Again Édition', 'Do It Again Editorial'),
-    body: () => window.t(
-      `Projet éditorial autour de la répétition et du rythme. La maquette explore la mise en page comme partition visuelle — chaque double-page rejoue un même geste graphique sous une forme légèrement différente, créant une progression hypnotique du début à la fin.`,
-      `An editorial project built around repetition and rhythm. The layout explores the page as a visual score — each spread replays the same graphic gesture in a slightly different form, creating a hypnotic progression from start to finish.`
-    ),
-  },
-  'do-it-again': {
-    title: () => 'Do It Again',
-    body: () => window.t(
-      `Dans ce projet, j'ai créé l'identité visuelle d'une tournée fictive de The Chemical Brothers, un duo emblématique de la scène de la musique électronique.\n\nEn partant de l'idée d'un album rétrospectif regroupant leurs plus grands succès, j'ai souhaité concevoir une identité visuelle capable de représenter cette époque à elle seule, tout en s'intégrant harmonieusement à la direction artistique déjà existante du groupe.\n\nPour cela, j'ai choisi de travailler avec des formes circulaires et géométriques, qui peuvent être facilement juxtaposées aux images et personnages récurrents fortement présents dans les œuvres plus anciennes du duo.`,
-      `In this project, I created the visual identity for a fictitious tour by The Chemical Brothers, an iconic duo on the electronic music scene.\n\nStarting from the concept of a retrospective album gathering their greatest hits, I wanted to design a visual identity capable of representing that era on its own, while fitting harmoniously into the group's existing artistic direction.\n\nTo achieve this, I chose to work with circular and geometric shapes, which can be easily juxtaposed with the recurring images and characters strongly present in the duo's earlier works.`
-    ),
-  },
-  'terrasses': {
-    title: () => 'Terrasses des Oliviers',
-    body: () => window.t(
-      `Pendant ce stage j'étais chargée de dessiner les plantes et les terrasses pour le site internet et les réseaux sociaux de l'entreprise. J'ai ensuite transformé ces éléments en un guide afin de présenter le concept de l'entreprise, avec une courte animation 3D du livre.\n\nJ'ai travaillé à partir d'un image de référence, en supprimant la jonction entre le mur et le plafond pour créer un effet plus lumineux. Deux versions ont été réalisées, une avec flèches pour les clients et une sans pour les réseaux sociaux.\n\nJ'ai dessiné les plantes individuellement afin qu'elles puissent être utilisées seules ou sur tous les supports. Une approche graphique simplifiée, fondée sur des contrastes clair et foncé, permet une lisibilité optimale et une adaptabilité à toutes les échelles, contrairement aux fleurs plus détaillées.\n\nLa dernière étape de l'illustration consistait à assembler tous les éléments sur Photoshop. Deux versions ont été réalisées avec des balcons différents afin de refléter la diversité des appartements parisiens et de montrer un balcon moderne typique en parallèle du style haussmannien.`,
-      `During this internship I was responsible for drawing the plants and terraces for the company's website and social media. I then turned these elements into a guide to present the company's concept, accompanied by a short 3D animation of the book.\n\nI worked from a reference image, removing the join between the wall and ceiling to create a brighter effect. Two versions were produced — one with arrows for clients, and one without for social media.\n\nI drew the plants individually so they could be used on their own or across any medium. A simplified graphic approach, built on light and dark contrasts, ensures optimal legibility and adaptability at any scale, unlike more detailed flowers.\n\nThe final step of the illustration was assembling all the elements in Photoshop. Two versions were created with different balconies to reflect the diversity of Parisian apartments, showing a typical modern balcony alongside the Haussmannian style.`
-    ),
-  },
-  'paris': {
-    title: () => 'Paris',
-    body: () => window.t(
-      `L'objectif du projet consistait à explorer les formes carrées et triangulaires dans la ville. J'ai choisi le noir et blanc afin de mieux souligner les lignes, les formes et les jeux d'ombres.`,
-      `The goal of the project was to explore square and triangular shapes within the city. I chose black and white to better highlight the lines, shapes and play of shadows.`
-    ),
-  },
-  'whitby': {
-    title: () => 'Whitby',
-    body: () => window.t(
-      `Une exploration de la ville historique de Whitby, qui s'est inspirée par ses racines gothiques tout en les réinterprétant de manière contemporaine.`,
-      `An exploration of the historic town of Whitby, drawing on its gothic roots while reinterpreting them in a contemporary way.`
-    ),
-  },
-};
+const readmeContent = Object.fromEntries(
+  Object.entries(contentData.readme).map(([key, v]) => [key, {
+    title: () => window.t(v.titleFr, v.titleEn),
+    body:  () => window.t(v.bodyFr,  v.bodyEn),
+  }])
+);
 
 function initContactRibbons(el) {
   function split() {

@@ -1,0 +1,10 @@
+/* Design tokens — edited via localhost:5173/visual-editor */
+:root {
+  --accent: #00bbd1;
+  --accent-rgb: 0, 187, 209;
+  --bg: #ffffff;
+  --text: #000000;
+  --font-display: 'Malevice Inkbleed', sans-serif;
+  --font-body: 'Luxe Uno', sans-serif;
+  --sc-height: min(70vh, calc(100svh - 12rem));
+}

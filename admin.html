@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Admin</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0e0e;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --accent: #00bbd1;
+    --accent-dim: rgba(0,187,209,0.15);
+    --text: #e8e8e8;
+    --text-dim: #888;
+    --danger: #e05252;
+    --success: #4caf7d;
+    --radius: 8px;
+    --font: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  header h1 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    flex: 1;
+  }
+
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+
+  #status {
+    font-size: 12px;
+    color: var(--text-dim);
+    min-width: 160px;
+    text-align: right;
+    transition: color 0.2s;
+  }
+  #status.success { color: var(--success); }
+  #status.error   { color: var(--danger); }
+  #status.loading { color: var(--accent); }
+
+  button {
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 8px 18px;
+    transition: opacity 0.15s;
+  }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-primary { background: var(--accent); color: #000; }
+  .btn-primary:hover:not(:disabled) { opacity: 0.85; }
+
+  .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  .intro {
+    color: var(--text-dim);
+    font-size: 13px;
+    margin-bottom: 32px;
+    padding: 14px 18px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--accent);
+  }
+  .intro strong { color: var(--text); }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .project-card:focus-within { border-color: var(--accent); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    gap: 12px;
+  }
+  .card-header:hover { background: rgba(255,255,255,0.03); }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .card-chevron {
+    color: var(--text-dim);
+    font-size: 12px;
+    transition: transform 0.2s;
+  }
+  .project-card.open .card-chevron { transform: rotate(180deg); }
+
+  .card-body {
+    display: none;
+    padding: 0 20px 20px;
+    gap: 16px;
+  }
+  .project-card.open .card-body { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .field-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lang-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  textarea {
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    resize: vertical;
+    min-height: 160px;
+    width: 100%;
+    transition: border-color 0.15s;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  textarea.dirty { border-color: rgba(0,187,209,0.5); }
+
+  .title-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  input[type="text"] {
+    font-family: var(--font);
+    font-size: 13px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    width: 100%;
+    transition: border-color 0.15s;
+  }
+  input[type="text"]:focus { outline: none; border-color: var(--accent); }
+  input[type="text"].dirty { border-color: rgba(0,187,209,0.5); }
+
+  @media (max-width: 600px) {
+    .project-card.open .card-body { grid-template-columns: 1fr; }
+    .title-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Portfolio Admin</h1>
+  <div class="header-actions">
+    <span id="status">Chargement…</span>
+    <button class="btn-secondary" id="save-btn" disabled>Enregistrer</button>
+    <button class="btn-primary"   id="build-btn" disabled>Build &amp; déployer</button>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <strong>Comment ça marche :</strong> Modifiez les textes ci-dessous, cliquez <em>Enregistrer</em>, puis <em>Build &amp; déployer</em> pour mettre à jour le site. Le portfolio se rafraîchit automatiquement dans votre autre onglet après l'enregistrement.
+  </div>
+  <div id="cards"></div>
+</main>
+
+<script>
+let originalData = null;
+let currentData  = null;
+
+const statusEl   = document.getElementById('status');
+const saveBtn    = document.getElementById('save-btn');
+const buildBtn   = document.getElementById('build-btn');
+const cardsEl    = document.getElementById('cards');
+
+function setStatus(msg, type = '') {
+  statusEl.textContent = msg;
+  statusEl.className = type;
+}
+
+// ── Load ──────────────────────────────────────────────────────────────────────
+async function load() {
+  try {
+    const res  = await fetch('/api/admin/content');
+    const data = await res.json();
+    originalData = JSON.parse(JSON.stringify(data));
+    currentData  = data;
+    renderCards(data.readme);
+    setStatus('Prêt', '');
+    saveBtn.disabled  = false;
+    buildBtn.disabled = false;
+  } catch(e) {
+    setStatus('Erreur de chargement', 'error');
+  }
+}
+
+// ── Render cards ──────────────────────────────────────────────────────────────
+function renderCards(readme) {
+  cardsEl.innerHTML = '';
+  Object.entries(readme).forEach(([key, proj]) => {
+    const card = document.createElement('div');
+    card.className = 'project-card';
+    card.dataset.key = key;
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="card-title">${proj.label || key}</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <div class="field-group">
+            <label class="field-label"><span class="lang-badge">FR</span> Titre</label>
+            <input type="text" data-field="titleFr" value="${esc(proj.titleFr)}">
+          </div>
+          <div class="field-group">
+            <label class="field-label"><span class="lang-badge">EN</span> Title</label>
+            <input type="text" data-field="titleEn" value="${esc(proj.titleEn)}">
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label"><span class="lang-badge">FR</span> Texte</label>
+          <textarea data-field="bodyFr">${esc(proj.bodyFr)}</textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label"><span class="lang-badge">EN</span> Text</label>
+          <textarea data-field="bodyEn">${esc(proj.bodyEn)}</textarea>
+        </div>
+      </div>`;
+
+    // Toggle open/close
+    card.querySelector('.card-header').addEventListener('click', () => {
+      card.classList.toggle('open');
+    });
+
+    // Track changes
+    card.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('input', () => {
+        const field = el.dataset.field;
+        currentData.readme[key][field] = el.value;
+        const original = originalData.readme[key][field];
+        el.classList.toggle('dirty', el.value !== original);
+        setStatus('Modifications non enregistrées', 'loading');
+      });
+    });
+
+    cardsEl.appendChild(card);
+  });
+}
+
+function esc(str = '') {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── Save ──────────────────────────────────────────────────────────────────────
+saveBtn.addEventListener('click', async () => {
+  saveBtn.disabled = true;
+  setStatus('Enregistrement…', 'loading');
+  try {
+    const res = await fetch('/api/admin/content', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(currentData),
+    });
+    const json = await res.json();
+    if (json.ok) {
+      originalData = JSON.parse(JSON.stringify(currentData));
+      document.querySelectorAll('.dirty').forEach(el => el.classList.remove('dirty'));
+      setStatus('Enregistré ✓', 'success');
+    } else {
+      setStatus('Erreur: ' + json.error, 'error');
+    }
+  } catch(e) {
+    setStatus('Erreur réseau', 'error');
+  }
+  saveBtn.disabled = false;
+});
+
+// ── Build ─────────────────────────────────────────────────────────────────────
+buildBtn.addEventListener('click', async () => {
+  buildBtn.disabled = true;
+  saveBtn.disabled  = true;
+  setStatus('Build en cours… (~10 sec)', 'loading');
+  try {
+    const res  = await fetch('/api/admin/build', { method: 'POST' });
+    const json = await res.json();
+    if (json.ok) {
+      setStatus('Build terminé ✓ — dites à Claude de pousser', 'success');
+    } else {
+      setStatus('Build échoué — voir console', 'error');
+      console.error(json.stderr);
+    }
+  } catch(e) {
+    setStatus('Erreur réseau', 'error');
+  }
+  buildBtn.disabled = false;
+  saveBtn.disabled  = false;
+});
+
+load();
+</script>
+</body>
+</html>
