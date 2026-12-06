@@ -90,7 +90,7 @@ export const pages = {
         <img src="/images/etoilebleu2.png" alt="" class="proj-logo-anim" aria-hidden="true">
       </div>
       <div class="proj-toc-wrap">
-        <p class="proj-discover-heading">${t('Choisissez un projet ou faites défiler pour découvrir', 'Choose a project or scroll down to discover')}</p>
+        <p class="proj-discover-heading">${t('Choisissez un projet ou faites d<span class="mk-a"><span class="mk-b">e</span><span class="mk-acnt">´</span></span>filer pour d<span class="mk-a"><span class="mk-b">e</span><span class="mk-acnt">´</span></span>couvrir', 'Choose a project or scroll down to discover')}</p>
         <hr class="proj-toc-rule">
         <table class="proj-toc-table">
           <tbody>
@@ -109,7 +109,7 @@ export const pages = {
 
       <!-- ── Main content — project preview sections (hidden on mobile) ── -->
       <div class="proj-toc-main">
-      <p class="proj-main-title">${t('Découvrir un projet', 'Discover a project')}</p>
+      <p class="proj-main-title">${t('D<span class="mk-a"><span class="mk-b">e</span><span class="mk-acnt">´</span></span>couvrir un projet', 'Discover a project')}</p>
       <div class="proj-inline-sections">
 
         <section class="proj-inline-section" id="proj-s-01">
@@ -162,7 +162,7 @@ export const pages = {
 
         <section class="proj-inline-section" id="proj-s-03">
           <div class="proj-inline-header">
-            <h3 class="proj-inline-title">Les Petits Frères des Pauvres</h3>
+            <h3 class="proj-inline-title">Les Petits Fr<span class="mk-a"><span class="mk-b">e</span><span class="mk-acnt mk-grave">´</span></span>res des Pauvres</h3>
             <a class="proj-inline-link" data-page="proj_petits_freres" href="#proj_petits_freres">${t('Voir le projet →','View project →')}</a>
           </div>
           <div class="proj-story-strip">
@@ -449,7 +449,7 @@ export const pages = {
         <a class="proj-next" href="#proj_star_guitar" data-page="proj_star_guitar">${t('Prochain projet →', 'Next project →')}</a>
       </div>
       <div class="proj-detail-info">
-        <h2 class="proj-name">Les Petits Frères des Pauvres</h2>
+        <h2 class="proj-name">Les Petits Fr<span class="mk-a"><span class="mk-b">e</span><span class="mk-acnt mk-grave">´</span></span>res des Pauvres</h2>
       </div>
       <div class="pf-controls">
         <div class="pf-toggle" id="pf-toggle">
@@ -645,7 +645,7 @@ export const pages = {
             <div class="aph-group">
               <div class="aph-item aph-item--4" style="background:transparent"><img src="/IMG_0153%202.jpg" alt="Sofia Lucas" style="width:100%;height:100%;object-fit:contain;display:block;"></div>
               <div class="aph-item aph-item--2 aph-item--text" style="background:transparent">
-                <span class="aph-title">${t('À PROPOS', 'ABOUT')}</span>
+                <span class="aph-title"><span class="mk-a"><span class="mk-b">a</span><span class="mk-acnt mk-grave">´</span></span> propos</span>
                 <button class="aph-scroll-btn" id="aph-scroll-btn">${t('Défiler', 'Scroll')} <span class="aph-scroll-arrow">→</span></button>
               </div>
             </div>
